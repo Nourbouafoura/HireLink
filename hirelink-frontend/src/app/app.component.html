@@ -1,0 +1,39 @@
+<!-- src/app/app.component.html -->
+<div class="app-wrapper">
+  <!-- Public Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top main-nav" *ngIf="!isLoggedIn">
+    <div class="container">
+      <a class="navbar-brand fw-bold d-flex align-items-center" routerLink="/">
+        <i class="fas fa-link fa-lg me-2"></i>
+        <span class="gradient-text">HireLink</span>
+      </a>
+      
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/login">
+              <i class="fas fa-sign-in-alt me-1"></i>Connexion
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/register">
+              <i class="fas fa-user-plus me-1"></i>Inscription
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main [class.public-page]="!isLoggedIn">
+    <router-outlet></router-outlet>
+  </main>
+
+  <!-- Public Footer -->
+ 
+</div>

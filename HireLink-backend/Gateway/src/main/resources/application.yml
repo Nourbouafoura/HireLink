@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      routes:
+        # Route pour le service notifications - CORRECTION
+        - id: service-notifications
+          uri: http://localhost:8082
+          predicates:
+            - Path=/api/notifications/**
+          filters:
+            - RewritePath=/api/notifications/(?<segment>.*), /api/notifications/$\{segment}
+
+        # Route pour le service principal
+        - id: service-offers
+          uri: http://localhost:8080
+          predicates:
+            - Path=/api/**
+
+server:
+  port: 8081
+
+logging:
+  level:
+    org.springframework.cloud.gateway: DEBUG

@@ -1,0 +1,759 @@
+<!-- jobseeker-dashboard.component.html - VERSION CORRIGÉE -->
+<div class="jobseeker-dashboard">
+  <!-- Header avec navigation -->
+  <header class="dashboard-header">
+    <div class="header-content">
+      <div class="brand-section">
+        <div class="logo">
+          <div class="logo-icon">
+            <i class="fas fa-link"></i>
+          </div>
+          <span class="brand-name">HireLink</span>
+        </div>
+        <!-- Dans la section header - MODIFIEZ la partie user-info -->
+        <div class="user-info" (click)="setActiveTab('profile')">
+          <div class="user-avatar">
+            <img *ngIf="currentUser?.image" 
+                 [src]="currentUser?.image" 
+                 alt="Profile" 
+                 class="user-avatar-image">
+            <i *ngIf="!currentUser?.image" class="fas fa-user-graduate"></i>
+          </div>
+          
+          <div class="user-details">
+            <span class="user-greeting">Welcome_</span>
+            <span class="user-name">{{currentUser?.name || 'Candidate'}}</span>
+          </div>
+        </div>
+      </div>
+        <app-notification 
+    [userId]="currentUser?.id"
+    (notificationClick)="onNotificationClick($event)"
+  ></app-notification>
+      <!-- Navigation principale -->
+      <nav class="navigation">
+        <div class="nav-items">
+          <button class="nav-item" [class.active]="activeTab === 'search-jobs'" (click)="setActiveTab('search-jobs')">
+            <div class="nav-icon">
+              <i class="fas fa-search"></i>
+            </div>
+            <span class="nav-label">Search Jobs</span>
+            <span class="nav-badge" *ngIf="filteredJobOffers.length > 0">{{filteredJobOffers.length}}</span>
+          </button>
+          
+          <button class="nav-item" [class.active]="activeTab === 'my-applications'" (click)="setActiveTab('my-applications')">
+            <div class="nav-icon">
+              <i class="fas fa-file-alt"></i>
+            </div>
+            <span class="nav-label">My Applications</span>
+            <span class="nav-badge" *ngIf="jobApplications.length > 0">{{jobApplications.length}}</span>
+          </button>
+          
+          <button class="nav-item" [class.active]="activeTab === 'saved-jobs'" (click)="setActiveTab('saved-jobs')">
+            <div class="nav-icon">
+              <i class="fas fa-bookmark"></i>
+            </div>
+            <span class="nav-label">Saved Jobs</span>
+            <span class="nav-badge" *ngIf="savedJobs.length > 0">{{savedJobs.length}}</span>
+          </button>
+          
+          
+        </div>
+      </nav>
+
+      <div class="header-actions">
+        <button class="logout-btn" (click)="logout()">
+          <i class="fas fa-sign-out-alt"></i>
+          <span>Logout</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenu principal -->
+  <main class="dashboard-content">
+    
+    <!-- Section: Recherche d'emploi -->
+    <section *ngIf="activeTab === 'search-jobs'" class="content-section">
+      <div class="section-hero">
+        <div class="hero-content">
+          <div class="hero-badge">Job Search</div>
+          <h1 class="hero-title">Find Your Dream Job</h1>
+          <p class="hero-subtitle">Discover opportunities that match your skills and aspirations</p>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-card">
+            <div class="stat-icon">
+              <i class="fas fa-briefcase"></i>
+            </div>
+            <div class="stat-content">
+              <div class="stat-number">{{ filteredJobOffers.length }}</div>
+              <div class="stat-label">Available Jobs</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">
+              <i class="fas fa-paper-plane"></i>
+            </div>
+            <div class="stat-content">
+              <div class="stat-number">{{ jobApplications.length }}</div>
+              <div class="stat-label">Applications Sent</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">
+              <i class="fas fa-bookmark"></i>
+            </div>
+            <div class="stat-content">
+              <div class="stat-number">{{ savedJobs.length }}</div>
+              <div class="stat-label">Saved Jobs</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filtres de recherche -->
+      <div class="search-filters-section">
+        <div class="filters-container">
+          <div class="search-bar">
+            <i class="fas fa-search"></i>
+            <input type="text" 
+                   [(ngModel)]="searchTerm" 
+                   (input)="onSearchChange()" 
+                   placeholder="Search by job title, description..."
+                   class="search-input">
+          </div>
+          
+          <div class="filter-grid">
+            <div class="filter-field">
+              <i class="fas fa-map-marker-alt"></i>
+              <input type="text" 
+                     [(ngModel)]="locationFilter" 
+                     (input)="onLocationChange()" 
+                     placeholder="Location"
+                     class="filter-input">
+            </div>
+            
+            <div class="filter-field">
+              <i class="fas fa-code"></i>
+              <input type="text" 
+                     [(ngModel)]="skillFilter" 
+                     (input)="onSkillChange()" 
+                     placeholder="Skills"
+                     class="filter-input">
+            </div>
+            
+            <button class="reset-filters" (click)="resetFilters()">
+              <i class="fas fa-undo"></i>
+              Reset Filters
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grille des offres -->
+      <div class="offers-grid">
+        <div *ngFor="let offer of filteredJobOffers" class="offer-card">
+          <div class="offer-card-header">
+            <div class="offer-status" [class]="getJobStatusClass(offer)">
+              <i class="fas fa-circle"></i>
+              {{ getJobStatusBadge(offer) }}
+            </div>
+            <div class="offer-match" *ngIf="getMatchPercentage(offer) > 0">
+              <div class="match-badge">
+                <i class="fas fa-percentage"></i>
+                {{ getMatchPercentage(offer) }}% Match
+              </div>
+            </div>
+          </div>
+          
+          <div class="offer-content">
+            <h3 class="offer-title">{{ offer.title || 'Untitled' }}</h3>
+            <div class="company-info">
+              <i class="fas fa-building"></i>
+              <span>{{ offer.employerName || 'Company' }}</span>
+            </div>
+            <p class="offer-description">{{ getTruncatedDescription(offer.description) }}</p>
+            
+            <div class="offer-meta">
+              <div class="meta-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>{{ offer.location || 'Not specified' }}</span>
+              </div>
+              <div class="meta-item">
+                <i class="fas fa-euro-sign"></i>
+                <span>{{ offer.salary || '0' }} €/year</span>
+              </div>
+              <div class="meta-item">
+                <i class="fas fa-user-friends"></i>
+                <span>{{ offer.applicationCount || 0 }} applicants</span>
+              </div>
+            </div>
+
+            <div class="offer-skills" *ngIf="offer.skills && offer.skills.length > 0">
+              <div class="skills-container">
+                <span *ngFor="let skill of offer.skills.slice(0, 4)" 
+                      class="skill-tag"
+                      [class.match]="isSkillMatching(skill, offer)">
+                  {{ skill }}
+                  <i *ngIf="isSkillMatching(skill, offer)" class="fas fa-check skill-match-icon"></i>
+                </span>
+                <span *ngIf="offer.skills.length > 4" class="skill-more">
+                  +{{ offer.skills.length - 4 }} more
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="offer-card-actions">
+            <button class="action-btn primary" (click)="viewOfferDetails(offer)">
+              <i class="fas fa-eye"></i>
+              View Details
+            </button>
+            
+            <div class="action-group">
+              <button class="icon-btn outline" 
+                      (click)="saveJob(offer.id)"
+                      [class.saved]="isSaved(offer.id)"
+                      title="Save Job">
+                <i class="fas" [class.fa-bookmark]="isSaved(offer.id)" [class.fa-bookmark-o]="!isSaved(offer.id)"></i>
+              </button>
+              
+              <button class="icon-btn success" 
+                      (click)="applyToJob(offer.id)"
+                      [disabled]="isApplied(offer.id)"
+                      [class.applied]="isApplied(offer.id)"
+                      title="Apply">
+                <i class="fas fa-paper-plane"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- État vide -->
+        <div *ngIf="filteredJobOffers.length === 0" class="empty-state">
+          <div class="empty-illustration">
+            <i class="fas fa-search"></i>
+          </div>
+          <div class="empty-content">
+            <h3>No jobs found</h3>
+            <p *ngIf="searchTerm || locationFilter || skillFilter">
+              No jobs match your search criteria. Try adjusting your filters.
+            </p>
+            <p *ngIf="!searchTerm && !locationFilter && !skillFilter">
+              No jobs available at the moment. Check back later for new opportunities.
+            </p>
+            <button class="modern-btn primary" (click)="resetFilters()">
+              <i class="fas fa-refresh"></i>
+              Reset Search
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Mes candidatures -->
+    <section *ngIf="activeTab === 'my-applications'" class="content-section">
+      <div class="section-header">
+        <div class="header-content">
+          <div class="header-badge">Applications</div>
+          <h1>My Applications</h1>
+          <p>Track and manage your job applications</p>
+        </div>
+        <div class="header-stats">
+          <div class="stat-card large">
+            <div class="stat-icon">
+              <i class="fas fa-paper-plane"></i>
+            </div>
+            <div class="stat-content">
+              <div class="stat-number">{{ jobApplications.length }}</div>
+              <div class="stat-label">Total Applications</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="applications-container">
+        <div class="applications-list">
+          <div *ngFor="let application of jobApplications" class="application-card">
+            <div class="application-header">
+              <div class="application-info">
+                <h4>{{ application.jobTitle || 'Job Title' }}</h4>
+                <div class="company-info">
+                  <i class="fas fa-building"></i>
+                  <span>{{ application.companyName || 'Company' }}</span>
+                </div>
+                <div class="application-date">
+                  Applied on {{ application.appliedAt | date:'dd/MM/yyyy at HH:mm' }}
+                </div>
+              </div>
+              <div class="application-status" [class]="'status-' + application.status">
+                <div class="status-dot"></div>
+                {{ getStatusText(application.status) }}
+              </div>
+            </div>
+
+            <div class="application-actions">
+              <button class="action-btn outline" (click)="viewJobDetails(application.jobOfferId)">
+                <i class="fas fa-eye"></i>
+                View Job
+              </button>
+              <button class="action-btn primary" (click)="contactEmployer(application)">
+                <i class="fas fa-envelope"></i>
+                Contact Employer
+              </button>
+            </div>
+          </div>
+
+          <!-- État vide -->
+          <div *ngIf="jobApplications.length === 0" class="empty-state">
+            <div class="empty-illustration">
+              <i class="fas fa-file-alt"></i>
+            </div>
+            <div class="empty-content">
+              <h3>No applications yet</h3>
+              <p>You haven't applied to any jobs yet. Start exploring opportunities!</p>
+              <button class="modern-btn primary" (click)="setActiveTab('search-jobs')">
+                <i class="fas fa-search"></i>
+                Browse Jobs
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Offres sauvegardées -->
+    <section *ngIf="activeTab === 'saved-jobs'" class="content-section">
+      <div class="section-header">
+        <div class="header-content">
+          <div class="header-badge">Saved Jobs</div>
+          <h1>Saved Opportunities</h1>
+          <p>Your favorite job opportunities</p>
+        </div>
+        <div class="header-stats">
+          <div class="stat-card large">
+            <div class="stat-icon">
+              <i class="fas fa-bookmark"></i>
+            </div>
+            <div class="stat-content">
+              <div class="stat-number">{{ savedJobs.length }}</div>
+              <div class="stat-label">Saved Jobs</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="saved-jobs-container">
+        <div class="saved-jobs-grid">
+          <div *ngFor="let job of getSavedJobDetails()" class="saved-job-card">
+            <div class="saved-job-header">
+              <h4>{{ job.title || 'Job Title' }}</h4>
+              <button class="remove-btn" (click)="saveJob(job.id)" title="Remove from saved">
+                <i class="fas fa-times"></i>
+              </button>
+            </div>
+            
+            <div class="saved-job-meta">
+              <div class="meta-info">
+                <i class="fas fa-building"></i>
+                <span>{{ job.employerName || 'Company' }}</span>
+              </div>
+              <div class="meta-info">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>{{ job.location || 'Not specified' }}</span>
+              </div>
+              <div class="meta-info">
+                <i class="fas fa-euro-sign"></i>
+                <span>{{ job.salary || '0' }} €/year</span>
+              </div>
+            </div>
+
+            <div class="saved-job-actions">
+              <button class="action-btn outline" (click)="viewOfferDetails(job)">
+                <i class="fas fa-eye"></i>
+                View Details
+              </button>
+              <button class="action-btn primary" 
+                      (click)="applyToJob(job.id)" 
+                      [disabled]="isApplied(job.id)">
+                <i class="fas fa-paper-plane"></i>
+                {{ isApplied(job.id) ? 'Applied' : 'Apply Now' }}
+              </button>
+            </div>
+          </div>
+
+          <!-- État vide -->
+          <div *ngIf="savedJobs.length === 0" class="empty-state">
+            <div class="empty-illustration">
+              <i class="fas fa-bookmark"></i>
+            </div>
+            <div class="empty-content">
+              <h3>No saved jobs</h3>
+              <p>Save interesting jobs to apply to them later</p>
+              <button class="modern-btn primary" (click)="setActiveTab('search-jobs')">
+                <i class="fas fa-search"></i>
+                Explore Jobs
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+ <section *ngIf="activeTab === 'profile'" class="content-section">
+    <div class="section-header">
+      <div class="header-content">
+        <div class="header-badge">Profile</div>
+        <h1>My Profile</h1>
+        <p>Manage your professional information</p>
+      </div>
+      <button *ngIf="!isEditingProfile" class="modern-btn outline" (click)="enableProfileEditing()">
+        <i class="fas fa-edit"></i>
+        Edit Profile
+      </button>
+    </div>
+
+    <div class="profile-container">
+      <div class="profile-card">
+        <div class="profile-hero">
+          <!-- Avatar avec image ou icône -->
+          <div class="avatar-large">
+            <img *ngIf="currentUser?.image" 
+                 [src]="currentUser?.image" 
+                 alt="Profile" 
+                 class="avatar-image">
+            <i *ngIf="!currentUser?.image" class="fas fa-user-graduate"></i>
+          </div>
+          <div class="profile-info">
+            <h2>{{ currentUser?.name || 'Candidate' }}</h2>
+            <div class="profile-tags">
+              <div *ngIf="jobSeekerProfile.experience" class="profile-tag">
+                <i class="fas fa-briefcase"></i>
+                {{ jobSeekerProfile.experience }}
+              </div>
+              <div *ngIf="jobSeekerProfile.cvUrl" class="profile-tag">
+                <i class="fas fa-file-pdf"></i>
+                CV Available
+              </div>
+              <div class="profile-tag">
+                <i class="fas fa-user"></i>
+                Job Seeker
+              </div>
+            </div>
+          </div>
+        </div>
+
+      <!-- Vue du profil -->
+      <div *ngIf="!isEditingProfile" class="profile-view">
+        <div class="profile-section">
+          <h4>Professional Summary</h4>
+          <div class="profile-content">
+            <div class="info-item" *ngIf="jobSeekerProfile.experience">
+              <label>Experience Level:</label>
+              <span>{{ jobSeekerProfile.experience }}</span>
+            </div>
+            <div class="info-item" *ngIf="jobSeekerProfile.cvUrl">
+              <label>CV:</label>
+              <span class="cv-available">Available</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="profile-section" *ngIf="jobSeekerProfile.skills && jobSeekerProfile.skills.length > 0">
+          <h4>Skills & Competencies</h4>
+          <div class="skills-grid">
+            <span *ngFor="let skill of jobSeekerProfile.skills" class="skill-tag">
+              {{ skill }}
+            </span>
+          </div>
+        </div>
+
+        <div class="profile-stats">
+          <div class="stat-item">
+            <div class="stat-value">{{ jobApplications.length }}</div>
+            <div class="stat-name">Applications</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">{{ savedJobs.length }}</div>
+            <div class="stat-name">Saved Jobs</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">{{ jobSeekerProfile.skills?.length || 0 }}</div>
+            <div class="stat-name">Skills</div>
+          </div>
+        </div>
+
+        <div class="profile-actions">
+          <button class="modern-btn primary" (click)="enableProfileEditing()">
+            <i class="fas fa-edit"></i>
+            Edit Profile
+          </button>
+          <button *ngIf="jobSeekerProfile.cvUrl" class="modern-btn outline" (click)="downloadCV()">
+            <i class="fas fa-download"></i>
+            Download CV
+          </button>
+        </div>
+      </div>
+
+      <!-- Édition du profil -->
+      <div *ngIf="isEditingProfile" class="profile-edit">
+        <form class="edit-form">
+          <!-- Section pour uploader la photo -->
+          <div class="form-group full-width">
+            <label class="form-label">Profile Photo</label>
+            <div class="image-upload-section">
+              <div class="current-image" *ngIf="currentUser?.image">
+                <img [src]="currentUser.image" alt="Current" class="current-image-preview">
+                <button type="button" class="btn-remove-current" (click)="removeProfileImage()">
+                  <i class="fas fa-trash"></i> Remove
+                </button>
+              </div>
+              <div class="image-upload-controls">
+                <input 
+                  type="file" 
+                  #fileInput
+                  (change)="onProfileImageSelected($event)"
+                  accept="image/*"
+                  class="d-none">
+                <button type="button" class="modern-btn outline" (click)="fileInput.click()">
+                  <i class="fas fa-upload"></i>
+                  {{ currentUser?.image ? 'Change Photo' : 'Add Photo' }}
+                </button>
+                <div class="image-preview" *ngIf="newImagePreview">
+                  <img [src]="newImagePreview" alt="New image" class="new-image-preview">
+                  <button type="button" class="btn-cancel-new" (click)="cancelNewImage()">
+                    <i class="fas fa-times"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">Experience Level</label>
+              <select class="modern-select" [(ngModel)]="jobSeekerProfile.experience" name="experience">
+                <option value="">Select experience level</option>
+                <option value="Beginner">Beginner (0-2 years)</option>
+                <option value="Intermediate">Intermediate (2-5 years)</option>
+                <option value="Experienced">Experienced (5-10 years)</option>
+                <option value="Expert">Expert (10+ years)</option>
+              </select>
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label">CV URL</label>
+              <div class="input-container">
+                <i class="fas fa-link"></i>
+                <input type="url" 
+                       class="modern-input" 
+                       [(ngModel)]="jobSeekerProfile.cvUrl" 
+                       name="cvUrl"
+                       placeholder="https://example.com/your-cv.pdf">
+              </div>
+            </div>
+
+            <div class="form-group full-width">
+              <label class="form-label">Skills</label>
+              <div class="skills-input-container">
+                <div class="input-group">
+                  <div class="input-container">
+                    <i class="fas fa-tags"></i>
+                    <input type="text" 
+                           class="modern-input" 
+                           [(ngModel)]="newSkill"
+                           name="newSkill"
+                           placeholder="Add a skill..."
+                           (keyup.enter)="addSkill(); $event.preventDefault()">
+                  </div>
+                  <button type="button" class="add-btn" (click)="addSkill()">
+                    <i class="fas fa-plus"></i>
+                    Add
+                  </button>
+                </div>
+                <div class="skills-preview" *ngIf="jobSeekerProfile.skills && jobSeekerProfile.skills.length > 0">
+                  <span *ngFor="let skill of jobSeekerProfile.skills; let i = index" 
+                        class="skill-tag removable">
+                    {{ skill }}
+                    <i class="fas fa-times remove-skill" (click)="removeSkill(i)"></i>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="modern-btn outline" (click)="cancelEdit()">
+              Cancel
+            </button>
+            <button type="button" class="modern-btn primary" (click)="saveJobSeekerProfile()">
+              <i class="fas fa-save"></i>
+              Save Changes
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+    <!-- Section: Détails de l'offre -->
+    <section *ngIf="activeTab === 'offer-details' && selectedOffer" class="content-section">
+      <div class="section-header">
+        <div class="header-content">
+          <h1>Job Details</h1>
+          <p>Complete information about this opportunity</p>
+        </div>
+        <button class="modern-btn outline" (click)="backToSearch()">
+          <i class="fas fa-arrow-left"></i>
+          Back to Search
+        </button>
+      </div>
+
+      <div class="offer-details-container">
+        <div class="details-card">
+          <div class="details-header">
+            <div class="offer-badge" [class]="getJobStatusClass(selectedOffer)">
+              {{ getJobStatusBadge(selectedOffer) }}
+            </div>
+            <h2>{{ selectedOffer.title }}</h2>
+            <div class="company-hero">
+              <div class="company-avatar">
+                <i class="fas fa-building"></i>
+              </div>
+              <div class="company-details">
+                <h3>{{ selectedOffer.employerName || 'Company' }}</h3>
+                <div class="company-location">
+                  <i class="fas fa-map-marker-alt"></i>
+                  {{ selectedOffer.location || 'Not specified' }}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="details-content">
+            <!-- Métriques principales -->
+            <div class="key-metrics">
+              <div class="metric-card">
+                <div class="metric-icon salary">
+                  <i class="fas fa-euro-sign"></i>
+                </div>
+                <div class="metric-info">
+                  <div class="metric-value">{{ selectedOffer.salary || '0' }}€</div>
+                  <div class="metric-label">Annual Salary</div>
+                </div>
+              </div>
+              
+              <div class="metric-card" *ngIf="getMatchPercentage(selectedOffer) > 0">
+                <div class="metric-icon match">
+                  <i class="fas fa-percentage"></i>
+                </div>
+                <div class="metric-info">
+                  <div class="metric-value">{{ getMatchPercentage(selectedOffer) }}%</div>
+                  <div class="metric-label">Your Match</div>
+                </div>
+              </div>
+              
+              <div class="metric-card">
+                <div class="metric-icon applicants">
+                  <i class="fas fa-users"></i>
+                </div>
+                <div class="metric-info">
+                  <div class="metric-value">{{ selectedOffer.applicationCount || 0 }}</div>
+                  <div class="metric-label">Applicants</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Description du poste -->
+            <div class="content-section">
+              <h4>Job Description</h4>
+              <div class="content-text">
+                <p>{{ selectedOffer.description }}</p>
+              </div>
+            </div>
+
+            <!-- Compétences requises -->
+            <div class="content-section" *ngIf="selectedOffer.skills && selectedOffer.skills.length > 0">
+              <h4>Required Skills</h4>
+              <div class="skills-grid-detailed">
+                <span *ngFor="let skill of selectedOffer.skills" 
+                      class="skill-tag-detailed"
+                      [class.match]="isSkillMatching(skill, selectedOffer)">
+                  {{ skill }}
+                  <i *ngIf="isSkillMatching(skill, selectedOffer)" class="fas fa-check skill-match-icon"></i>
+                </span>
+              </div>
+            </div>
+
+            <!-- Analyse de correspondance -->
+            <div class="content-section" *ngIf="jobSeekerProfile.skills && jobSeekerProfile.skills.length > 0">
+              <h4>Compatibility Analysis</h4>
+              <div class="compatibility-analysis">
+                <div class="match-score">
+                  <div class="score-circle">
+                    <div class="circle-background"></div>
+                    <div class="circle-progress" [style.transform]="'rotate(' + (getMatchPercentage(selectedOffer) * 3.6) + 'deg)'"></div>
+                    <div class="score-value">{{ getMatchPercentage(selectedOffer) }}%</div>
+                  </div>
+                  <div class="score-label">Overall Match</div>
+                </div>
+                
+                <div class="match-details">
+                  <div class="match-stat">
+                    <div class="stat-value">{{ getMatchingSkillsCount(selectedOffer) }}/{{ selectedOffer.skills.length || 0 }}</div>
+                    <div class="stat-label">Skills Match</div>
+                    <div class="stat-progress">
+                      <div class="progress-track">
+                        <div class="progress-fill" 
+                             [style.width.%]="(getMatchingSkillsCount(selectedOffer) / (selectedOffer.skills.length || 1)) * 100">
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Section Contact -->
+            <div class="contact-section" *ngIf="selectedOffer">
+              <h4>Contact</h4>
+              <div class="contact-info">
+                <div *ngIf="extractEmailFromOfferDescription(selectedOffer)" class="email-available">
+                  <i class="fas fa-envelope"></i>
+                  <span>Email disponible : {{ extractEmailFromOfferDescription(selectedOffer) }}</span>
+                </div>
+                <div *ngIf="!extractEmailFromOfferDescription(selectedOffer)" class="email-not-available">
+                  <i class="fas fa-info-circle"></i>
+                  <span>Contactez l'employeur en postulant à l'offre</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="details-actions">
+              <button class="modern-btn primary" 
+                      (click)="applyToJob(selectedOffer.id)"
+                      [disabled]="isApplied(selectedOffer.id)"
+                      [class.applied]="isApplied(selectedOffer.id)">
+                <i class="fas fa-paper-plane"></i>
+                {{ isApplied(selectedOffer.id) ? 'Application Sent' : 'Apply Now' }}
+              </button>
+              
+              <button class="modern-btn outline" 
+                      (click)="saveJob(selectedOffer.id)"
+                      [class.saved]="isSaved(selectedOffer.id)">
+                <i class="fas" [class.fa-bookmark]="isSaved(selectedOffer.id)" [class.fa-bookmark-o]="!isSaved(selectedOffer.id)"></i>
+                {{ isSaved(selectedOffer.id) ? 'Saved' : 'Save for Later' }}
+              </button>
+              
+              <button class="modern-btn outline" (click)="contactEmployerAboutOffer(selectedOffer)">
+                <i class="fas fa-envelope"></i>
+                Contact Employer
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>

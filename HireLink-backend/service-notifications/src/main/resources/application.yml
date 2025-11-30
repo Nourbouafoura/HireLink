@@ -1,0 +1,17 @@
+# application.yml dans service-notifications
+spring:
+  application:
+    name: service-notifications
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/hirelink_notifications
+      database: hirelink_notifications
+      auto-index-creation: true
+
+server:
+  port: 8082
+
+logging:
+  level:
+    com.example.servicenotifications: DEBUG
+    org.springframework.data.mongodb: DEBUG

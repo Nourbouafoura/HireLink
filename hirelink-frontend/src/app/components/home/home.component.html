@@ -1,0 +1,396 @@
+<!-- src/app/home/home.component.html -->
+<div class="home-page">
+  
+  <!-- Hero Section avec particules -->
+  <section class="hero">
+    <div class="particles-container">
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+    </div>
+    
+    <div class="container text-center">
+      <div class="hero-content">
+        <div class="badge-container">
+          <span class="hero-badge">🚀 Plateforme N°1 en France</span>
+        </div>
+        
+        <h1 class="title glitch-text">
+          Votre Portail vers le <span class="gradient-text">Succès Professionnel</span>
+        </h1>
+        
+        <p class="subtitle">
+          HireLink connecte les talents ambitieux avec des opportunités de carrière exceptionnelles, 
+          <span class="highlight">stages innovants</span> et programmes de formation pour construire une base professionnelle solide.
+        </p>
+        
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="stat-number">50K+</span>
+            <span class="stat-label">Talents</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number">10K+</span>
+            <span class="stat-label">Opportunités</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number">95%</span>
+            <span class="stat-label">Succès</span>
+          </div>
+        </div>
+        
+        <div class="buttons">
+          <a routerLink="/register" class="btn btn-primary btn-lg btn-glow">
+            <i class="fas fa-rocket me-2"></i> Démarrer l'Aventure
+          </a>
+          <a href="#" class="btn btn-outline-light btn-lg">
+            <i class="fas fa-play-circle me-2"></i> Voir la Démo
+          </a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="scroll-indicator">
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+  <!-- Features Section avec cartes glassmorphism -->
+  <section class="features">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">Pourquoi nous choisir ?</span>
+        <h2 class="section-title">Redéfinissez Votre Avenir Professionnel</h2>
+        <p class="section-subtitle">
+          Une plateforme tout-en-un pour booster votre carrière avec des outils intelligents 
+          et des opportunités personnalisées.
+        </p>
+      </div>
+      
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6">
+          <div class="feature-card glass-card">
+            <div class="feature-icon-wrapper">
+              <div class="feature-icon">
+                <i class="fas fa-briefcase"></i>
+              </div>
+              <div class="icon-badge">NEW</div>
+            </div>
+            <h3>Opportunités Intelligentes</h3>
+            <p>Algorithmes IA qui matchent votre profil avec les meilleures opportunités du marché.</p>
+            <ul class="feature-list">
+              <li><i class="fas fa-check"></i> Matching intelligent</li>
+              <li><i class="fas fa-check"></i> Alertes personnalisées</li>
+              <li><i class="fas fa-check"></i> Entreprises vérifiées</li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6">
+          <div class="feature-card glass-card">
+            <div class="feature-icon-wrapper">
+              <div class="feature-icon">
+                <i class="fas fa-graduation-cap"></i>
+              </div>
+            </div>
+            <h3>Formation & Développement</h3>
+            <p>Accédez à des programmes de formation certifiants et développez des compétences recherchées.</p>
+            <ul class="feature-list">
+              <li><i class="fas fa-check"></i> Certifications reconnues</li>
+              <li><i class="fas fa-check"></i> Mentorat expert</li>
+              <li><i class="fas fa-check"></i> Parcours sur mesure</li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6">
+          <div class="feature-card glass-card">
+            <div class="feature-icon-wrapper">
+              <div class="feature-icon">
+                <i class="fas fa-network-wired"></i>
+              </div>
+            </div>
+            <h3>Réseau Premium</h3>
+            <p>Connectez-vous avec des leaders d'industrie et élargissez votre réseau professionnel.</p>
+            <ul class="feature-list">
+              <li><i class="fas fa-check"></i> Événements exclusifs</li>
+              <li><i class="fas fa-check"></i> Mentors dédiés</li>
+              <li><i class="fas fa-check"></i> Communautés actives</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section avec compteurs animés -->
+  <section class="stats">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-3 col-md-6">
+          <div class="stat-card">
+            <div class="stat-icon">
+              <i class="fas fa-users"></i>
+            </div>
+            <div class="stat-content">
+              <div class="stat-number" data-count="50000">0</div>
+              <div class="stat-text">Talents Actifs</div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-lg-3 col-md-6">
+          <div class="stat-card">
+            <div class="stat-icon">
+              <i class="fas fa-building"></i>
+            </div>
+            <div class="stat-content">
+              <div class="stat-number" data-count="5000">0</div>
+              <div class="stat-text">Entreprises Partenaires</div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-lg-3 col-md-6">
+          <div class="stat-card">
+            <div class="stat-icon">
+              <i class="fas fa-briefcase"></i>
+            </div>
+            <div class="stat-content">
+              <div class="stat-number" data-count="10000">0</div>
+              <div class="stat-text">Offres d'Emploi</div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-lg-3 col-md-6">
+          <div class="stat-card">
+            <div class="stat-icon">
+              <i class="fas fa-chart-line"></i>
+            </div>
+            <div class="stat-content">
+              <div class="stat-number" data-count="95">0</div>
+              <div class="stat-text">Taux de Réussite</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section avec carousel moderne -->
+  <section class="testimonials">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">Témoignages</span>
+        <h2 class="section-title">Ils Ont Transformé Leur Carrière</h2>
+        <p class="section-subtitle">
+          Découvrez les parcours inspirants de nos membres qui ont accéléré leur croissance professionnelle.
+        </p>
+      </div>
+      
+      <div class="testimonials-grid">
+        <div class="testimonial-card featured">
+          <div class="testimonial-content">
+            <div class="quote-icon">"</div>
+            <p class="testimonial-text">
+              "Grâce à HireLink, j'ai découvert des opportunités que je n'aurais jamais trouvées ailleurs. 
+              Le matching intelligent m'a connecté avec ma société actuelle en 2 semaines seulement !"
+            </p>
+            <div class="testimonial-author">
+              <div class="author-avatar">
+                <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=64&h=64&fit=crop&crop=face" alt="Sarah Mitchell">
+              </div>
+              <div class="author-info">
+                <h4>Sarah Mitchell</h4>
+                <p>Product Manager @ TechCorp</p>
+                <div class="author-rating">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="testimonial-card">
+          <div class="testimonial-content">
+            <div class="quote-icon">"</div>
+            <p class="testimonial-text">
+              "La qualité des formations et le réseau professionnel m'ont ouvert des portes incroyables. 
+              J'ai triplé mon salaire en 18 mois grâce à HireLink."
+            </p>
+            <div class="testimonial-author">
+              <div class="author-avatar">
+                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=64&h=64&fit=crop&crop=face" alt="James Rodriguez">
+              </div>
+              <div class="author-info">
+                <h4>James Rodriguez</h4>
+                <p>Lead Developer @ StartupXYZ</p>
+                <div class="author-rating">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star-half-alt"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="testimonial-card">
+          <div class="testimonial-content">
+            <div class="quote-icon">"</div>
+            <p class="testimonial-text">
+              "Le mentorat m'a guidé dans ma reconversion professionnelle. Aujourd'hui, 
+              je fais un métier qui me passionne grâce à l'accompagnement personnalisé."
+            </p>
+            <div class="testimonial-author">
+              <div class="author-avatar">
+                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=64&h=64&fit=crop&crop=face" alt="Emma Peterson">
+              </div>
+              <div class="author-info">
+                <h4>Emma Peterson</h4>
+                <p>Data Scientist @ AICompany</p>
+                <div class="author-rating">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section finale -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-content text-center">
+        <h2 class="cta-title">Prêt à Écrire Votre Succès ?</h2>
+        <p class="cta-subtitle">
+          Rejoignez la communauté des professionnels qui repoussent leurs limites. 
+          Votre prochain chapitre professionnel commence ici.
+        </p>
+        
+        <div class="cta-features">
+          <div class="cta-feature">
+            <i class="fas fa-bolt"></i>
+            <span>Inscription Express</span>
+          </div>
+          <div class="cta-feature">
+            <i class="fas fa-shield-alt"></i>
+            <span>Profil Sécurisé</span>
+          </div>
+          <div class="cta-feature">
+            <i class="fas fa-rocket"></i>
+            <span>Démarrage Immédiat</span>
+          </div>
+        </div>
+        
+        <div class="buttons">
+          <a routerLink="/register" class="btn btn-primary btn-lg btn-glow">
+            <i class="fas fa-user-plus me-2"></i> Créer Mon Profil Gratuit
+          </a>
+          <a href="#" class="btn btn-outline-light btn-lg">
+            <i class="fas fa-calendar me-2"></i> Réserver un Appel
+          </a>
+        </div>
+        
+        <div class="cta-note">
+          <i class="fas fa-lock"></i>
+          <span>100% sécurisé • Sans engagement • Support 7j/7</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-main">
+          <div class="footer-brand">
+            <div class="brand-logo">
+              <i class="fas fa-link"></i>
+              <span>HireLink</span>
+            </div>
+            <p class="brand-description">
+              La plateforme intelligente qui connecte les talents aux opportunités de demain. 
+              Innovation, confiance et résultats.
+            </p>
+            <div class="social-links">
+              <a href="#" class="social-link">
+                <i class="fab fa-linkedin"></i>
+              </a>
+              <a href="#" class="social-link">
+                <i class="fab fa-twitter"></i>
+              </a>
+              <a href="#" class="social-link">
+                <i class="fab fa-facebook"></i>
+              </a>
+              <a href="#" class="social-link">
+                <i class="fab fa-instagram"></i>
+              </a>
+            </div>
+          </div>
+          
+          <div class="footer-links">
+            <div class="link-group">
+              <h6>Plateforme</h6>
+              <a href="#">Fonctionnalités</a>
+              <a href="#">Tarifs</a>
+              <a href="#">Applications</a>
+              <a href="#">Nouveautés</a>
+            </div>
+            
+            <div class="link-group">
+              <h6>Entreprises</h6>
+              <a href="#">Recruter</a>
+              <a href="#">Solutions RH</a>
+              <a href="#">Tarifs Entreprise</a>
+              <a href="#">Cas clients</a>
+            </div>
+            
+            <div class="link-group">
+              <h6>Candidats</h6>
+              <a href="#">Trouver un emploi</a>
+              <a href="#">Créer son CV</a>
+              <a href="#">Formations</a>
+              <a href="#">Conseils carrière</a>
+            </div>
+            
+            <div class="link-group">
+              <h6>Support</h6>
+              <a href="#">Centre d'aide</a>
+              <a href="#">Contact</a>
+              <a href="#">Blog</a>
+              <a href="#">FAQ</a>
+            </div>
+          </div>
+        </div>
+        
+        <div class="footer-bottom">
+          <div class="footer-legal">
+            <p>&copy; 2024 HireLink. Tous droits réservés.</p>
+            <div class="legal-links">
+              <a href="#">Confidentialité</a>
+              <a href="#">Conditions</a>
+              <a href="#">Cookies</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>

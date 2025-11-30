@@ -1,0 +1,66 @@
+/* src/app/app.component.css */
+.main-nav {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+  padding: 1rem 0;
+  backdrop-filter: blur(10px);
+  z-index: 1030;
+}
+
+.navbar-brand {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.nav-link {
+  padding: 0.5rem 1rem !important;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  margin: 0 0.25rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.nav-link:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-1px);
+  color: white !important;
+}
+
+.public-page {
+  padding-top: 76px;
+  min-height: 100vh;
+}
+
+/* Footer */
+.footer {
+  background: #2d3748;
+  padding: 3rem 0 1.5rem;
+  color: white;
+}
+
+.social-links a {
+  transition: color 0.3s ease;
+  font-size: 1.2rem;
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+
+.social-links a:hover {
+  color: #667eea !important;
+}
+
+.footer .text-muted {
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .public-page {
+    padding-top: 66px;
+  }
+  
+  .nav-link {
+    padding: 0.5rem !important;
+    margin: 0.125rem;
+  }
+}
